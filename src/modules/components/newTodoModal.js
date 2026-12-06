@@ -1,3 +1,5 @@
+import "../styles/newTodoModal.style.css";
+
 export default (parentNode, selectOptions) => {
   const modal = document.createElement("dialog");
   const newTodoBtn = document.createElement("button");
