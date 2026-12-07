@@ -63,7 +63,7 @@ export const createToDo = (title, description, dueDate, priority) => {
     description: description,
     dueDate: dueDate,
     priority: priority,
-    finished: false,
+    complete: false,
     expired: false,
     isPinned: false,
   };
@@ -82,11 +82,28 @@ export const createToDo = (title, description, dueDate, priority) => {
   function changePriority(value) {
     return (data.priority = value);
   }
+  function completeStatusChange(checked) {
+    data.complete = checked;
+    return data.complete;
+  }
+  function expiredStatusChange() {
+    if (!dueDate) return;
+    if (new Date() > data.dueDate) {
+      data.expired = true;
+    }
+  }
+  function isPinnedStatusChange(pinned) {
+    data.isPinned = pinned;
+    return data.isPinned;
+  }
   return {
     changeTitle,
     changeDesc,
     changeDueDate,
     changePriority,
+    completeStatusChange,
+    expiredStatusChange,
+    isPinnedStatusChange,
     getData,
   };
 };
