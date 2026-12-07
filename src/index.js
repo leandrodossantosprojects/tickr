@@ -35,7 +35,7 @@ misListas.getLists().forEach((list) => {
   console.log(list.getData());
   const todos = list.getData().todos;
   todos.forEach((tarea) => {
-    cards(tarea.getData(), mainContent);
+    cards(tarea.getData(), mainContent, tarea.completeStatusChange);
     cards;
   });
 });
